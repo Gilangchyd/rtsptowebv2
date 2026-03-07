@@ -5,11 +5,11 @@ P="\\033[34m[+]\\033[0m"
 
 build:
 	@echo "$(P) build"
-	GO111MODULE=on go build *.go
+	GO111MODULE=on go build -o ${APP} cmd/rtsptoweb/main.go
 
 run:
 	@echo "$(P) run"
-	GO111MODULE=on go run *.go
+	GO111MODULE=on go run cmd/rtsptoweb/main.go
 
 serve:
 	@$(MAKE) server

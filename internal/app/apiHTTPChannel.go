@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"github.com/gin-gonic/gin"
@@ -7,7 +7,7 @@ import (
 
 //HTTPAPIServerStreamChannelCodec function return codec info struct
 func HTTPAPIServerStreamChannelCodec(c *gin.Context) {
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_stream",
 		"stream":  c.Param("uuid"),
 		"channel": c.Param("channel"),
@@ -37,7 +37,7 @@ func HTTPAPIServerStreamChannelInfo(c *gin.Context) {
 	info, err := Storage.StreamChannelInfo(c.Param("uuid"), c.Param("channel"))
 	if err != nil {
 		c.IndentedJSON(500, Message{Status: 0, Payload: err.Error()})
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module":  "http_stream",
 			"stream":  c.Param("uuid"),
 			"channel": c.Param("channel"),
@@ -54,7 +54,7 @@ func HTTPAPIServerStreamChannelReload(c *gin.Context) {
 	err := Storage.StreamChannelReload(c.Param("uuid"), c.Param("channel"))
 	if err != nil {
 		c.IndentedJSON(500, Message{Status: 0, Payload: err.Error()})
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module":  "http_stream",
 			"stream":  c.Param("uuid"),
 			"channel": c.Param("channel"),
@@ -69,7 +69,7 @@ func HTTPAPIServerStreamChannelReload(c *gin.Context) {
 //HTTPAPIServerStreamChannelEdit function edit stream
 func HTTPAPIServerStreamChannelEdit(c *gin.Context) {
 	safeContext := c.Copy()
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_stream",
 		"stream":  safeContext.Param("uuid"),
 		"channel": safeContext.Param("channel"),
@@ -98,7 +98,7 @@ func HTTPAPIServerStreamChannelEdit(c *gin.Context) {
 
 //HTTPAPIServerStreamChannelDelete function delete stream
 func HTTPAPIServerStreamChannelDelete(c *gin.Context) {
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_stream",
 		"stream":  c.Param("uuid"),
 		"channel": c.Param("channel"),
@@ -118,7 +118,7 @@ func HTTPAPIServerStreamChannelDelete(c *gin.Context) {
 
 //HTTPAPIServerStreamChannelAdd function add new stream
 func HTTPAPIServerStreamChannelAdd(c *gin.Context) {
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_stream",
 		"stream":  c.Param("uuid"),
 		"channel": c.Param("channel"),

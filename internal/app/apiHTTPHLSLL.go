@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"github.com/deepch/vdk/format/mp4f"
@@ -10,7 +10,7 @@ import (
 //HTTPAPIServerStreamHLSLLInit send client ts segment
 func HTTPAPIServerStreamHLSLLInit(c *gin.Context) {
 	safeContext := c.Copy()
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_hlsll",
 		"stream":  safeContext.Param("uuid"),
 		"channel": safeContext.Param("channel"),
@@ -66,7 +66,7 @@ func HTTPAPIServerStreamHLSLLInit(c *gin.Context) {
 //HTTPAPIServerStreamHLSLLM3U8 send client m3u8 play list
 func HTTPAPIServerStreamHLSLLM3U8(c *gin.Context) {
 	safeContext := c.Copy()
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_hlsll",
 		"stream":  safeContext.Param("uuid"),
 		"channel": safeContext.Param("channel"),
@@ -100,7 +100,7 @@ func HTTPAPIServerStreamHLSLLM3U8(c *gin.Context) {
 
 //HTTPAPIServerStreamHLSLLM4Segment send client ts segment
 func HTTPAPIServerStreamHLSLLM4Segment(c *gin.Context) {
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_hlsll",
 		"stream":  c.Param("uuid"),
 		"channel": c.Param("channel"),
@@ -165,7 +165,7 @@ func HTTPAPIServerStreamHLSLLM4Segment(c *gin.Context) {
 
 //HTTPAPIServerStreamHLSLLM4Fragment send client ts segment
 func HTTPAPIServerStreamHLSLLM4Fragment(c *gin.Context) {
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_hlsll",
 		"stream":  c.Param("uuid"),
 		"channel": c.Param("channel"),

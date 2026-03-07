@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"bytes"
@@ -11,7 +11,7 @@ import (
 
 // HTTPAPIServerStreamHLSM3U8 send client m3u8 play list
 func HTTPAPIServerStreamHLSM3U8(c *gin.Context) {
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_hls",
 		"stream":  c.Param("uuid"),
 		"channel": c.Param("channel"),
@@ -62,7 +62,7 @@ func HTTPAPIServerStreamHLSM3U8(c *gin.Context) {
 
 // HTTPAPIServerStreamHLSTS send client ts segment
 func HTTPAPIServerStreamHLSTS(c *gin.Context) {
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_hls",
 		"stream":  c.Param("uuid"),
 		"channel": c.Param("channel"),

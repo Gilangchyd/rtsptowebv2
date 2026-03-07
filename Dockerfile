@@ -10,9 +10,8 @@ COPY . .
 ARG TARGETOS TARGETARCH TARGETVARIANT
 
 ENV CGO_ENABLED=0
-RUN go get \
-    && go mod download \
-    && GOOS=${TARGETOS} GOARCH=${TARGETARCH} GOARM=${TARGETVARIANT#"v"} go build -a -o rtsp-to-web
+RUN go mod download \
+    && GOOS=${TARGETOS} GOARCH=${TARGETARCH} GOARM=${TARGETVARIANT#"v"} go build -a -o rtsp-to-web cmd/rtsptoweb/main.go
 
 FROM alpine:3.23
 

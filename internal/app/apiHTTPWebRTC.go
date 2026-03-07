@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"time"
@@ -11,7 +11,7 @@ import (
 // HTTPAPIServerStreamWebRTC stream video over WebRTC
 func HTTPAPIServerStreamWebRTC(c *gin.Context) {
 	safeContext := c.Copy()
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_webrtc",
 		"stream":  safeContext.Param("uuid"),
 		"channel": safeContext.Param("channel"),

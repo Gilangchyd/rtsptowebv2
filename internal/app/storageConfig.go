@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"encoding/json"
@@ -29,7 +29,7 @@ func NewStreamCore() *StorageST {
 	var tmp StorageST
 	data, err := ioutil.ReadFile(configFile)
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module": "config",
 			"func":   "NewStreamCore",
 			"call":   "ReadFile",
@@ -38,7 +38,7 @@ func NewStreamCore() *StorageST {
 	}
 	err = json.Unmarshal(data, &tmp)
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module": "config",
 			"func":   "NewStreamCore",
 			"call":   "Unmarshal",
@@ -51,7 +51,7 @@ func NewStreamCore() *StorageST {
 			channel := tmp.ChannelDefaults
 			err = mergo.Merge(&channel, i4)
 			if err != nil {
-				log.WithFields(logrus.Fields{
+				Log.WithFields(logrus.Fields{
 					"module": "config",
 					"func":   "NewStreamCore",
 					"call":   "Merge",
@@ -71,7 +71,7 @@ func NewStreamCore() *StorageST {
 
 //ClientDelete Delete Client
 func (obj *StorageST) SaveConfig() error {
-	log.WithFields(logrus.Fields{
+	Log.WithFields(logrus.Fields{
 		"module": "config",
 		"func":   "NewStreamCore",
 	}).Debugln("Saving configuration to", configFile)
@@ -92,7 +92,7 @@ func (obj *StorageST) SaveConfig() error {
 	}
 	err = ioutil.WriteFile(configFile, res, 0644)
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module": "config",
 			"func":   "SaveConfig",
 			"call":   "WriteFile",

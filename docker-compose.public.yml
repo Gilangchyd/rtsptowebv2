@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   rtsp-to-web:
-    image: ${DOCKERHUB_USER}/rtsptowebv2:latest
+    image: gilangchyd/rtsptowebv2:latest
     container_name: rtsp-to-web
     env_file:
       - .env

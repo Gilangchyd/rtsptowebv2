@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"net/http"
@@ -19,7 +19,7 @@ type Message struct {
 // HTTPAPIServer start http server routes
 func HTTPAPIServer() {
 	//Set HTTP API mode
-	log.WithFields(logrus.Fields{
+	Log.WithFields(logrus.Fields{
 		"module": "http_server",
 		"func":   "RTSPServer",
 		"call":   "Start",
@@ -216,14 +216,14 @@ func HTTPAPIServer() {
 			go func() {
 				err := autotls.Run(public, Storage.ServerHTTPSAutoTLSName()+Storage.ServerHTTPSPort())
 				if err != nil {
-					log.Println("Start HTTPS Server Error", err)
+					Log.Println("Start HTTPS Server Error", err)
 				}
 			}()
 		} else {
 			go func() {
 				err := public.RunTLS(Storage.ServerHTTPSPort(), Storage.ServerHTTPSCert(), Storage.ServerHTTPSKey())
 				if err != nil {
-					log.WithFields(logrus.Fields{
+					Log.WithFields(logrus.Fields{
 						"module": "http_router",
 						"func":   "HTTPSAPIServer",
 						"call":   "ServerHTTPSPort",
@@ -235,7 +235,7 @@ func HTTPAPIServer() {
 	}
 	err := public.Run(Storage.ServerHTTPPort())
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module": "http_router",
 			"func":   "HTTPAPIServer",
 			"call":   "ServerHTTPPort",
@@ -247,7 +247,7 @@ func HTTPAPIServer() {
 
 // HTTPAPIServerIndex index file
 func HTTPAPIServerIndex(c *gin.Context) {
-	log.Debugln("Dashboard Request - Sorted Keys:", Storage.StreamsKeysSorted())
+	Log.Debugln("Dashboard Request - Sorted Keys:", Storage.StreamsKeysSorted())
 	c.HTML(http.StatusOK, "index.tmpl", gin.H{
 		"port":    Storage.ServerHTTPPort(),
 		"streams": Storage.Streams,
@@ -269,7 +269,7 @@ func HTTPAPIServerDocumentation(c *gin.Context) {
 }
 
 func HTTPAPIStreamList(c *gin.Context) {
-	log.Debugln("Stream List Request - Sorted Keys:", Storage.StreamsKeysSorted())
+	Log.Debugln("Stream List Request - Sorted Keys:", Storage.StreamsKeysSorted())
 	c.HTML(http.StatusOK, "stream_list.tmpl", gin.H{
 		"port":    Storage.ServerHTTPPort(),
 		"streams": Storage.Streams,
@@ -368,13 +368,13 @@ func HTTPAPIFullScreenMultiView(c *gin.Context) {
 	var createParams MultiViewOptions
 	err := c.ShouldBindJSON(&createParams)
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module": "http_page",
 			"func":   "HTTPAPIFullScreenMultiView",
 			"call":   "BindJSON",
 		}).Errorln(err.Error())
 	}
-	log.WithFields(logrus.Fields{
+	Log.WithFields(logrus.Fields{
 		"module": "http_page",
 		"func":   "HTTPAPIFullScreenMultiView",
 		"call":   "Options",

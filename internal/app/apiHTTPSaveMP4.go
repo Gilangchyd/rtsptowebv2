@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"fmt"
@@ -14,7 +14,7 @@ import (
 func HTTPAPIServerStreamSaveToMP4(c *gin.Context) {
 	var err error
 	safeContext := c.Copy()
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_save_mp4",
 		"stream":  safeContext.Param("uuid"),
 		"channel": safeContext.Param("channel"),
@@ -95,7 +95,7 @@ func HTTPAPIServerStreamSaveToMP4(c *gin.Context) {
 		}
 		saveLimit := time.NewTimer(dur)
 		noVideo := time.NewTimer(10 * time.Second)
-		defer log.Println("client exit")
+		defer Log.Println("client exit")
 		for {
 			select {
 			case <-controlExit:

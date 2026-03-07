@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"context"
@@ -197,7 +197,7 @@ func (element *MuxerHLS) WaitIndex(timeOut time.Duration, segment, fragment int)
 		case <-element.FragmentCtx.Done():
 			element.mutex.Lock()
 			if element.MSN < segment || (element.MSN == segment && element.CurrentFragmentID < fragment) {
-				log.Println("wait req", element.MSN, element.CurrentFragmentID, segment, fragment)
+				Log.Println("wait req", element.MSN, element.CurrentFragmentID, segment, fragment)
 				element.mutex.Unlock()
 				continue
 			}

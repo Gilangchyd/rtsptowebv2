@@ -26,7 +26,7 @@ Running RTSPtoWeb v2 is simple and efficient using Docker.
 
 1.  **Clone the Repository**:
     ```bash
-    git clone https://github.com/deepch/RTSPtoWeb
+    git clone https://github.com/gilangchyd/rtsptowebv2
     cd RTSPtoWeb
     ```
 2.  **Configure Credentials**:
@@ -119,7 +119,25 @@ Each stream can be grouped with multiple channels (e.g., Main/Sub streams).
 ## 🤝 Authors & Credits
 *   **Andrey Semochkin** - *Initial Core Work* - [deepch](https://github.com/deepch)
 *   **Dmitriy Vladykin** - *Original UI Framework* - [vdalex25](https://github.com/vdalex25)
-*   **V2 Modernization** - Enhanced Premium UX, Security Layer, and Documentation.
+*   **V2 Modernization**: Enhanced Premium UX, Security Layer, and Documentation.
+
+---
+
+## 🔍 Troubleshooting
+
+### 1. Stream Latency (Delay)
+*   **MSE vs WebRTC**: If you experience delays > 2 seconds, use **WebRTC**. WebRTC is designed for ultra-low latency, while MSE/HLS has built-in buffering in the browser.
+*   **On-Demand**: Ensure `on_demand` is set to `true` in `config.json` if you don't want the camera to be pulled constantly when no one is watching.
+
+### 2. Authentication Failed
+*   **Env File**: Make sure the `.env` file exists in the root folder and contains `RTSPTOWEB_LOGIN` and `RTSPTOWEB_PASSWORD`. After changing `.env`, restart the container/application.
+*   **Cookies**: If the Logout button doesn't work, clear your browser cache/cookies to remove the old session.
+
+### 3. Port Conflict
+*   If port `:8083` is already used by another application, change the `http_port` value in `config.json` and adjust the port mapping in `docker-compose.yml`.
+
+### 4. Camera Offline
+*   Use the v2 dashboard to see real-time status indicators. If it's red, double-check your RTSP URL and camera credentials using tools like VLC.
 
 ## 📜 License
 This project is licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.

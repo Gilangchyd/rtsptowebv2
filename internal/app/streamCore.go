@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"math"
@@ -23,7 +23,7 @@ func StreamServerRunStreamDo(streamID string, channelID string) {
 		}
 	}()
 	for {
-		baseLogger := log.WithFields(logrus.Fields{
+		baseLogger := Log.WithFields(logrus.Fields{
 			"module":  "core",
 			"stream":  streamID,
 			"channel": channelID,
@@ -52,7 +52,7 @@ func StreamServerRunStreamDo(streamID string, channelID string) {
 			return
 		}
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"call": "Restart",
 			}).Errorln("Stream error restart stream", err)
 		}
@@ -93,7 +93,7 @@ func StreamServerRunStream(streamID string, channelID string, opt *ChannelST) (i
 			Storage.StreamChannelCodecsUpdate(streamID, channelID, RTSPClient.CodecData, RTSPClient.SDPRaw)
 		}
 	}
-	log.WithFields(logrus.Fields{
+	Log.WithFields(logrus.Fields{
 		"module":  "core",
 		"stream":  streamID,
 		"channel": channelID,
@@ -212,7 +212,7 @@ func StreamServerRunStreamRTMP(streamID string, channelID string, opt *ChannelST
 	preDur := make([]time.Duration, len(codecs))
 	Storage.StreamChannelCodecsUpdate(streamID, channelID, codecs, []byte{})
 
-	log.WithFields(logrus.Fields{
+	Log.WithFields(logrus.Fields{
 		"module":  "core",
 		"stream":  streamID,
 		"channel": channelID,

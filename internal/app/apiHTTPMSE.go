@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"time"
@@ -21,7 +21,7 @@ func HTTPAPIServerStreamMSE(c *gin.Context) {
 	}
 	safeContext := c.Copy()
 
-	requestLogger := log.WithFields(logrus.Fields{
+	requestLogger := Log.WithFields(logrus.Fields{
 		"module":  "http_mse",
 		"stream":  safeContext.Param("uuid"),
 		"channel": safeContext.Param("channel"),
@@ -33,7 +33,7 @@ func HTTPAPIServerStreamMSE(c *gin.Context) {
 		requestLogger.WithFields(logrus.Fields{
 			"call": "Close",
 		}).Errorln(err)
-		log.Println("Client Full Exit")
+		Log.Println("Client Full Exit")
 	}()
 	if !Storage.StreamChannelExist(safeContext.Param("uuid"), safeContext.Param("channel")) {
 		requestLogger.WithFields(logrus.Fields{
@@ -121,7 +121,7 @@ func HTTPAPIServerStreamMSE(c *gin.Context) {
 	noVideo := time.NewTimer(10 * time.Second)
 	pingTicker := time.NewTicker(500 * time.Millisecond)
 	defer pingTicker.Stop()
-	defer log.Println("client exit")
+	defer Log.Println("client exit")
 	for {
 		select {
 

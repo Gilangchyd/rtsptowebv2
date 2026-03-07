@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"io/ioutil"
@@ -6,15 +6,15 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
-var log = logrus.New()
+var Log = logrus.New()
 
 func init() {
 	//TODO: next add write to file
 	if !debug {
-		log.SetOutput(ioutil.Discard)
+		Log.SetOutput(ioutil.Discard)
 	}
-	log.SetFormatter(&logrus.TextFormatter{
+	Log.SetFormatter(&logrus.TextFormatter{
 		FullTimestamp: true,
 	})
-	log.SetLevel(Storage.ServerLogLevel())
+	Log.SetLevel(Storage.ServerLogLevel())
 }

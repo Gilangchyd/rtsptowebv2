@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"time"
@@ -14,7 +14,7 @@ func (obj *StorageST) StreamChannelMake(val ChannelST) ChannelST {
 	if err := mergo.Merge(&channel, val); err != nil {
 		// Just ignore the default values and continue
 		channel = val
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module": "storage",
 			"func":   "StreamChannelMake",
 			"call":   "mergo.Merge",

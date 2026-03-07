@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"bytes"
@@ -128,14 +128,14 @@ var statusText = map[int]string{
 
 //RTSPServer func
 func RTSPServer() {
-	log.WithFields(logrus.Fields{
+	Log.WithFields(logrus.Fields{
 		"module": "rtsp_server",
 		"func":   "RTSPServer",
 		"call":   "Start",
 	}).Infoln("Server RTSP start")
 	l, err := net.Listen("tcp", Storage.ServerRTSPPort())
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module": "rtsp_server",
 			"func":   "RTSPServer",
 			"call":   "Listen",
@@ -145,7 +145,7 @@ func RTSPServer() {
 	defer func() {
 		err := l.Close()
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module": "rtsp_server",
 				"func":   "RTSPServer",
 				"call":   "Close",
@@ -155,7 +155,7 @@ func RTSPServer() {
 	for {
 		conn, err := l.Accept()
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module": "rtsp_server",
 				"func":   "RTSPServer",
 				"call":   "Accept",
@@ -174,7 +174,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 	defer func() {
 		err := conn.Close()
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module":  "rtsp_server",
 				"stream":  uuid,
 				"channel": channel,
@@ -186,7 +186,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 	}()
 	err := conn.SetDeadline(time.Now().Add(10 * time.Second))
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module":  "rtsp_server",
 			"stream":  uuid,
 			"channel": channel,
@@ -198,7 +198,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 	for {
 		n, err := conn.Read(buf)
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module":  "rtsp_server",
 				"stream":  uuid,
 				"channel": channel,
@@ -210,7 +210,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 		cSEQ = parsecSEQ(buf[:n])
 		stage, err := parseStage(buf[:n])
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module":  "rtsp_server",
 				"stream":  uuid,
 				"channel": channel,
@@ -219,7 +219,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 			}).Errorln(err.Error())
 		}
 		err = conn.SetDeadline(time.Now().Add(60 * time.Second))
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module":  "rtsp_server",
 			"stream":  uuid,
 			"channel": channel,
@@ -227,7 +227,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 			"call":    "Request",
 		}).Debugln(string(buf[:n]))
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module":  "rtsp_server",
 				"stream":  uuid,
 				"channel": channel,
@@ -248,7 +248,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 			}
 			uuid, channel, token, err = parseStreamChannel(buf[:n])
 			if err != nil {
-				log.WithFields(logrus.Fields{
+				Log.WithFields(logrus.Fields{
 					"module":  "rtsp_server",
 					"stream":  uuid,
 					"channel": channel,
@@ -258,7 +258,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 				return
 			}
 			if !Storage.StreamChannelExist(uuid, channel) {
-				log.WithFields(logrus.Fields{
+				Log.WithFields(logrus.Fields{
 					"module":  "rtsp_server",
 					"stream":  uuid,
 					"channel": channel,
@@ -273,7 +273,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 			}
 
 			if !RemoteAuthorization("RTSP", uuid, channel, token, conn.RemoteAddr().String()) {
-				log.WithFields(logrus.Fields{
+				Log.WithFields(logrus.Fields{
 					"module":  "rtsp_server",
 					"stream":  uuid,
 					"channel": channel,
@@ -308,7 +308,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 		case DESCRIBE:
 			sdp, err := Storage.StreamChannelSDP(uuid, channel)
 			if err != nil {
-				log.WithFields(logrus.Fields{
+				Log.WithFields(logrus.Fields{
 					"module":  "rtsp_server",
 					"stream":  uuid,
 					"channel": channel,
@@ -335,7 +335,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 			}
 			return
 		default:
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module":  "rtsp_server",
 				"stream":  uuid,
 				"channel": channel,
@@ -350,7 +350,7 @@ func RTSPServerClientHandle(conn net.Conn) {
 func RTSPServerClientPlay(uuid string, channel string, conn net.Conn) {
 	cid, _, ch, err := Storage.ClientAdd(uuid, channel, RTSP)
 	if err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module":  "rtsp_server",
 			"stream":  uuid,
 			"channel": channel,
@@ -361,7 +361,7 @@ func RTSPServerClientPlay(uuid string, channel string, conn net.Conn) {
 	}
 	defer func() {
 		Storage.ClientDelete(uuid, cid, channel)
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module":  "rtsp_server",
 			"stream":  uuid,
 			"channel": channel,
@@ -370,7 +370,7 @@ func RTSPServerClientPlay(uuid string, channel string, conn net.Conn) {
 		}).Infoln("Client offline")
 		err := conn.Close()
 		if err != nil {
-			log.WithFields(logrus.Fields{
+			Log.WithFields(logrus.Fields{
 				"module":  "rtsp_server",
 				"stream":  uuid,
 				"channel": channel,
@@ -390,7 +390,7 @@ func RTSPServerClientPlay(uuid string, channel string, conn net.Conn) {
 			noVideo.Reset(10 * time.Second)
 			_, err := conn.Write(*pck)
 			if err != nil {
-				log.WithFields(logrus.Fields{
+				Log.WithFields(logrus.Fields{
 					"module":  "rtsp_server",
 					"stream":  uuid,
 					"channel": channel,
@@ -417,7 +417,7 @@ func RTSPServerClientResponse(uuid string, channel string, conn net.Conn, status
 	}
 	builder.WriteString(fmt.Sprintf("\r\n"))
 	builder.WriteString(sdp)
-	log.WithFields(logrus.Fields{
+	Log.WithFields(logrus.Fields{
 		"module":  "rtsp_server",
 		"stream":  uuid,
 		"channel": channel,
@@ -425,7 +425,7 @@ func RTSPServerClientResponse(uuid string, channel string, conn net.Conn, status
 		"call":    "Response",
 	}).Debugln(builder.String())
 	if _, err := conn.Write(builder.Bytes()); err != nil {
-		log.WithFields(logrus.Fields{
+		Log.WithFields(logrus.Fields{
 			"module":  "rtsp_server",
 			"stream":  uuid,
 			"channel": channel,
