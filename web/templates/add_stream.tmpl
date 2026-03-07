@@ -1,0 +1,108 @@
+{{template "head.tmpl" .}}
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-4 align-items-center">
+      <div class="col-sm-6">
+        <h1 class="m-0 font-weight-bold" style="font-size: 1.75rem; color: white !important;">Add Stream</h1>
+        <p class="text-muted small">Configure a new RTSP source</p>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right bg-transparent p-0 m-0">
+          <li class="breadcrumb-item"><a href="/" class="text-info">Home</a></li>
+          <li class="breadcrumb-item active text-muted">Add New</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="form-container-centered">
+      <div class="row" id="streams-form-wrapper">
+        <div class="col-12">
+          <div class="glass-panel border-0 mb-4">
+            <div class="card-header border-0 py-3" style="background: rgba(56, 189, 248, 0.05); border-radius: 16px 16px 0 0 !important;">
+              <h3 class="card-title font-weight-bold" style="font-size: 1rem; color: white !important;">
+                <i class="fas fa-plus-circle mr-2 text-info"></i> Main Channel Parameters
+              </h3>
+            </div>
+            <div class="card-body p-4">
+              <form class="stream-form main-form">
+                <div class="form-group mb-4">
+                  <label class="text-white">Stream Name</label>
+                  <input type="text" class="form-control px-3" name="stream-name" placeholder="E.g. Backyard Cam" id="stream-name">
+                  <small class="form-text text-muted">Choose a descriptive name to easily identify this stream.</small>
+                </div>
+                <div class="form-group mb-4">
+                  <label class="text-white">Stream URL</label>
+                  <input type="text" name="stream-url" class="form-control px-3" placeholder="rtsp://192.168.1.10:554/live">
+                  <small class="form-text text-muted">Enter the RTSP address from your camera. Format: <code>rtsp://&lt;ip&gt;:&lt;port&gt;/path</code></small>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group mb-4">
+                      <label class="text-white">Connection Type</label>
+                      <select class="form-control custom-select" name="stream-ondemand">
+                        <option value="1" selected>On Demand Only</option>
+                        <option value="0">Persistent Connection</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-4">
+                      <label class="text-white">Extra Options</label>
+                      <div class="custom-control custom-switch mt-2">
+                        <input type="checkbox" class="custom-control-input" name="debug" id="debug-switch">
+                        <label class="custom-control-label pt-1 text-white" for="debug-switch">Enable Debug Logs</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4 mb-5">
+        <div class="col-12 d-flex justify-content-between">
+          <button type="button" onclick="addChannel()" class="btn btn-outline-info btn-modern-action">
+            <i class="fas fa-plus mr-2"></i> Add Sub Channel
+          </button>
+          <button type="button" onclick="addStreamSubmit()" class="btn btn-info btn-modern-action px-5">
+            <i class="fas fa-save mr-2"></i> Save Stream
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{template "foot.tmpl" .}}
+
+<script>
+function addStreamSubmit(){
+  var params = {
+    uuid:randomUuid(),
+    name:$('#stream-name').val(),
+    channels:{}
+  }
+
+  $('.stream-form').each(function(i){
+    params.channels[i]={
+        url:$(this).find('input[name="stream-url"]').val(),
+        on_demand:Boolean(parseInt($(this).find('select[name="stream-ondemand"]').val())),
+        debug:Boolean($(this).find('input[name="debug"]').prop('checked')),
+    }
+    if(params.channels[i].on_demand==null){
+      params.channels[i].on_demand==true;
+    }
+  });
+  goRequest('add', params.uuid, params);
+}
+
+
+
+
+</script>

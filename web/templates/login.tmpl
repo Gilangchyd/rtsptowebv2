@@ -1,0 +1,203 @@
+{{template "head.tmpl" .}}
+<style>
+    body {
+        background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%) !important;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 400px;
+        padding: 20px;
+    }
+
+    .login-box {
+        background: rgba(30, 42, 60, 0.4) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 24px !important;
+        padding: 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+        text-align: center;
+    }
+
+    .login-logo {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 30px;
+        background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -1px;
+    }
+
+    .form-group-custom {
+        margin-bottom: 20px;
+        position: relative;
+        text-align: left;
+    }
+
+    .form-group-custom label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 8px;
+        margin-left: 4px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px !important;
+        padding: 12px 16px 12px 45px !important;
+        color: #ffffff !important;
+        font-size: 1rem;
+        transition: all 0.3s ease !important;
+    }
+
+    .form-control-custom:focus {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-color: #38bdf8 !important;
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15) !important;
+        outline: none;
+    }
+
+    .form-control-custom:focus + i {
+        color: #38bdf8;
+    }
+
+    .btn-login {
+        width: 100%;
+        background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%) !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 14px !important;
+        color: white !important;
+        font-weight: 700 !important;
+        font-size: 1rem;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 0 10px 20px -5px rgba(56, 189, 248, 0.4) !important;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 25px -5px rgba(56, 189, 248, 0.5) !important;
+        filter: brightness(1.1);
+    }
+
+    .btn-demo {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px !important;
+        padding: 12px !important;
+        color: rgba(255, 255, 255, 0.7) !important;
+        font-weight: 600 !important;
+        font-size: 0.9rem;
+        margin-top: 15px;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+    }
+
+    .btn-demo:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+    }
+
+    .login-footer {
+        margin-top: 30px;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Hide Navbar/Sidebar for Login */
+    nav, aside {
+        display: none !important;
+    }
+    .content-wrapper {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-logo">RTSPtoWeb</div>
+        <h4 class="text-white mb-4" style="font-weight: 300; opacity: 0.8;">Secure Access</h4>
+        
+        <form id="loginForm" method="POST" action="/login">
+            <div class="form-group-custom">
+                <label>Username</label>
+                <div class="input-wrapper">
+                    <input type="text" name="username" class="form-control-custom" placeholder="Enter username" id="username" required>
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            
+            <div class="form-group-custom">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <input type="password" name="password" class="form-control-custom" placeholder="Enter password" id="password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-login">LOGIN</button>
+        </form>
+
+        <div class="login-footer">
+            &copy; 2026 RTSPtoWeb. All rights reserved.
+        </div>
+    </div>
+</div>
+
+<script>
+    // Handle error message from URL if any
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('error')) {
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer)
+                toast.addEventListener('mouseleave', Swal.resumeTimer)
+            }
+        });
+
+        Toast.fire({
+            icon: 'error',
+            title: 'Invalid username or password'
+        });
+    }
+</script>
+{{template "foot.tmpl" .}}

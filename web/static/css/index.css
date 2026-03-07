@@ -1,0 +1,407 @@
+:root {
+  --bg-color: #0f172a;
+  --sidebar-bg: rgba(30, 41, 59, 0.7);
+  --card-bg: rgba(30, 42, 60, 0.5);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-color: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+body,
+.wrapper,
+.content-wrapper,
+.main-footer {
+  background-color: var(--bg-color) !important;
+  color: var(--text-main) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Force dark theme for common AdminLTE light containers */
+.content,
+.container-fluid {
+  background-color: transparent !important;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Navbar & Sidebar Overrides */
+.main-header {
+  background: rgba(15, 23, 42, 0.8) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.main-sidebar {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: blur(16px);
+  border-right: 1px solid var(--glass-border) !important;
+}
+
+.content-wrapper {
+  background: transparent !important;
+}
+
+/* Stream Cards */
+.card.stream-card {
+  border: 1px solid var(--glass-border);
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  overflow: visible !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+}
+
+/* Form Controls - Moved outside for correct scope */
+.form-container-centered {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.form-control,
+.custom-select {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--text-main) !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  height: auto !important;
+  transition: all 0.3s ease !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.form-control:focus,
+.custom-select:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15) !important;
+}
+
+label {
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  color: var(--text-main) !important;
+  margin-bottom: 8px !important;
+  letter-spacing: 0.2px;
+  display: block;
+}
+
+.help-text,
+.form-text.text-muted {
+  font-size: 0.75rem !important;
+  color: var(--text-muted) !important;
+  margin-top: 6px !important;
+  line-height: 1.4;
+}
+
+code {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Switches */
+.custom-control-label {
+  color: var(--text-main) !important;
+}
+
+.custom-control-label::before {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.custom-control-input:checked~.custom-control-label::before {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+}
+
+/* Form Action Buttons */
+.btn-modern-action {
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-modern-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card.stream-card,
+.glass-panel {
+  border: 1px solid var(--glass-border) !important;
+  background: rgba(30, 42, 60, 0.85) !important;
+  /* Made more opaque for better contrast */
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-radius: 16px !important;
+  color: var(--text-main) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+label {
+  color: #ffffff !important;
+  /* Force pure white for high contrast */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.text-dark,
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--glass-border) !important;
+  background: rgba(56, 189, 248, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.card-title {
+  color: #ffffff !important;
+  margin-bottom: 0 !important;
+  font-weight: 700 !important;
+}
+
+.card-body {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+.stream-img {
+  border-radius: 0;
+  transition: filter 0.3s ease;
+}
+
+.card.stream-card:hover .stream-img {
+  filter: brightness(1.1);
+}
+
+/* Buttons */
+.btn-modern {
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-watch {
+  background: var(--accent-color);
+  color: white;
+}
+
+.btn-watch:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+/* Protocol & Management Buttons */
+.btn-modern-proto {
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  border-width: 1.5px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.btn-modern-proto:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+  color: white !important;
+}
+
+.btn-modern-mgt {
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.65rem;
+  letter-spacing: 0.3px;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted) !important;
+}
+
+.btn-modern-mgt:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white !important;
+  transform: translateY(-1px);
+}
+
+.btn-danger.btn-modern-mgt:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+.sm-icon {
+  font-size: 0.8em;
+  vertical-align: middle;
+}
+
+.dropdown-menu.glass-panel {
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  min-width: 160px;
+  z-index: 1050 !important;
+}
+
+.card.stream-card {
+  overflow: visible !important;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease, z-index 0s;
+}
+
+.card.stream-card:hover,
+.card.stream-card:focus-within {
+  z-index: 1050 !important;
+}
+
+.card-footer {
+  overflow: visible !important;
+  position: relative;
+  z-index: 10;
+}
+
+.dropdown-item {
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  color: var(--text-main) !important;
+}
+
+.dropdown-item:hover {
+  background: rgba(56, 189, 248, 0.1) !important;
+  color: var(--accent-color) !important;
+  padding-left: 1.75rem;
+}
+
+.stream-overlay-info {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* Video Player */
+#videoPlayer,
+.videoPlayer {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  background: #000;
+}
+
+/* Utils */
+.one-line-header {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fix-height {
+  object-fit: cover;
+  aspect-ratio: 16/9;
+}
+
+/* Live Badge */
+.live-badge {
+  background: #ef4444;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: 8px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* SweetAlert2 Dark Mode Overrides */
+div:where(.swal2-container) div:where(.swal2-popup) {
+  background: rgba(30, 42, 60, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+div:where(.swal2-container) h2:where(.swal2-title) {
+  color: #ffffff !important;
+}
+
+div:where(.swal2-container) div:where(.swal2-html-container) {
+  color: var(--text-muted) !important;
+}
+
+div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {
+  background-color: var(--accent-color) !important;
+  border-radius: 8px !important;
+}
+
+div:where(.swal2-container) button:where(.swal2-styled).swal2-cancel {
+  background-color: #ef4444 !important;
+  border-radius: 8px !important;
+}

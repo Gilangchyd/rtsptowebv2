@@ -1,0 +1,163 @@
+{{template "head.tmpl" .}}
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-3 align-items-center">
+      <div class="col-sm-6">
+        <h1 class="m-0 font-weight-bold" style="font-size: 1.75rem;">Dashboard</h1>
+        <p class="text-muted small">Manage and monitor your live RTSP streams</p>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right bg-transparent p-0 m-0">
+          <li class="breadcrumb-item"><a href="/" class="text-info">Home</a></li>
+          <li class="breadcrumb-item active text-muted">Dashboard</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 d-flex justify-content-between align-items-center mb-4">
+        <h5 class="m-0 opacity-75"><i class="fas fa-signal mr-2"></i>Active Streams ({{ len .streams}})</h5>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-outline-secondary" title="Grid View"><i class="fas fa-th"></i></button>
+          <button class="btn btn-sm btn-outline-secondary" title="List View"><i class="fas fa-list"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      {{ range $uuid := .storage.StreamsKeysSorted }}
+      {{ $key := $uuid }}
+      {{ $value := (index $.streams $key) }}
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="{{ $key }}">
+        <div class="card stream-card h-100 border-0">
+          <div class="card-header border-0 d-flex justify-content-between align-items-center py-3">
+            <h3 class="card-title one-line-header m-0" style="font-size: 0.95rem;">
+               <span class="live-badge">Live</span> {{ $value.Name }}
+            </h3>
+
+          </div>
+          
+          <div class="card-body p-0 position-relative">
+            <img class="w-100 stream-img fix-height" src="/../static/img/noimage.svg" style="border-radius: 0;">
+            <div class="stream-overlay-info p-2 d-flex justify-content-between align-items-center" style="position:absolute; bottom:0; width:100%; background: linear-gradient(0deg, rgba(15,23,42,0.9) 0%, transparent 100%);">
+                <span class="small text-white-50"><i class="fas fa-layer-group mr-1"></i> {{len $value.Channels }} Ch</span>
+                <span class="small text-white-50">
+                    <span class="text-success" title="Online"><i class="fas fa-check-circle mr-1"></i>{{ $value.ChannelsOnlineCount }}</span>
+                    <span class="text-danger ml-2" title="Offline"><i class="fas fa-times-circle mr-1"></i>{{ $value.ChannelsOfflineCount }}</span>
+                </span>
+            </div>
+          </div>
+          
+          <div class="card-footer p-2 border-0" style="background: rgba(30,42,60,0.3);">
+            <!-- Protocol Buttons Row -->
+            <div class="d-flex mb-2">
+                <!-- MSE Button -->
+                <div class="flex-fill px-1">
+                    {{ if gt (len $value.Channels) 1 }}
+                    <div class="dropdown w-100">
+                        <button class="btn btn-block btn-outline-info btn-xs btn-modern-proto py-2" data-toggle="dropdown">
+                            <i class="fas fa-video mr-1 sm-icon"></i> MSE <i class="fas fa-caret-down ml-1 opacity-50"></i>
+                        </button>
+                        <div class="dropdown-menu glass-panel shadow-lg py-1 mt-1">
+                            <h6 class="dropdown-header small text-uppercase font-weight-bold opacity-50">Select Channel</h6>
+                            {{ range $k := $value.ChannelsKeysSorted }}
+                            {{ $v := index $value.Channels $k }}
+                            <a class="dropdown-item py-2" href="/pages/player/mse/{{ $key }}/{{ $k }}">
+                                <i class="fas fa-play-circle mr-2 opacity-50"></i> Channel {{ $k }}
+                            </a>
+                            {{ end }}
+                        </div>
+                    </div>
+                    {{ else }}
+                    <a href="/pages/player/mse/{{ $key }}/0" class="btn btn-block btn-outline-info btn-xs btn-modern-proto py-2">
+                        <i class="fas fa-video mr-1 sm-icon"></i> MSE
+                    </a>
+                    {{ end }}
+                </div>
+                <!-- HLS Button -->
+                <div class="flex-fill px-1">
+                    {{ if gt (len $value.Channels) 1 }}
+                    <div class="dropdown w-100">
+                        <button class="btn btn-block btn-outline-info btn-xs btn-modern-proto py-2" data-toggle="dropdown">
+                            <i class="fas fa-stream mr-1 sm-icon"></i> HLS <i class="fas fa-caret-down ml-1 opacity-50"></i>
+                        </button>
+                        <div class="dropdown-menu glass-panel shadow-lg py-1 mt-1">
+                            <h6 class="dropdown-header small text-uppercase font-weight-bold opacity-50">Select Channel</h6>
+                            {{ range $k := $value.ChannelsKeysSorted }}
+                            {{ $v := index $value.Channels $k }}
+                            <a class="dropdown-item py-2" href="/pages/player/hls/{{ $key }}/{{ $k }}">
+                                <i class="fas fa-play-circle mr-2 opacity-50"></i> Channel {{ $k }}
+                            </a>
+                            {{ end }}
+                        </div>
+                    </div>
+                    {{ else }}
+                    <a href="/pages/player/hls/{{ $key }}/0" class="btn btn-block btn-outline-info btn-xs btn-modern-proto py-2">
+                        <i class="fas fa-stream mr-1 sm-icon"></i> HLS
+                    </a>
+                    {{ end }}
+                </div>
+                <!-- WebRTC Button -->
+                <div class="flex-fill px-1">
+                    {{ if gt (len $value.Channels) 1 }}
+                    <div class="dropdown w-100">
+                        <button class="btn btn-block btn-outline-info btn-xs btn-modern-proto py-2" data-toggle="dropdown">
+                            <i class="fas fa-bolt mr-1 sm-icon"></i> WebRTC <i class="fas fa-caret-down ml-1 opacity-50"></i>
+                        </button>
+                        <div class="dropdown-menu glass-panel shadow-lg py-1 mt-1">
+                            <h6 class="dropdown-header small text-uppercase font-weight-bold opacity-50">Select Channel</h6>
+                            {{ range $k := $value.ChannelsKeysSorted }}
+                            {{ $v := index $value.Channels $k }}
+                            <a class="dropdown-item py-2" href="/pages/player/webrtc/{{ $key }}/{{ $k }}">
+                                <i class="fas fa-play-circle mr-2 opacity-50"></i> Channel {{ $k }}
+                            </a>
+                            {{ end }}
+                        </div>
+                    </div>
+                    {{ else }}
+                    <a href="/pages/player/webrtc/{{ $key }}/0" class="btn btn-block btn-outline-info btn-xs btn-modern-proto py-2">
+                        <i class="fas fa-bolt mr-1 sm-icon"></i> WebRTC
+                    </a>
+                    {{ end }}
+                </div>
+            </div>
+            
+            <!-- Management Row -->
+            <div class="d-flex align-items-center">
+                <div class="flex-fill px-1">
+                    <a href="/pages/player/all/{{$key}}/0" class="btn btn-block btn-secondary btn-xs btn-modern-mgt py-1 opacity-75">
+                        <i class="fas fa-th-large mr-1 sm-icon"></i> ALL
+                    </a>
+                </div>
+                <div class="flex-fill px-1">
+                    <a href="/pages/stream/edit/{{$key}}" class="btn btn-block btn-secondary btn-xs btn-modern-mgt py-1 opacity-75">
+                        <i class="fas fa-edit mr-1 sm-icon"></i> EDIT
+                    </a>
+                </div>
+                <div class="flex-fill px-1">
+                    <button onclick="deleteStream('{{ $key }}')" class="btn btn-block btn-danger btn-xs btn-modern-mgt py-1 opacity-75">
+                        <i class="fas fa-trash-alt mr-1 sm-icon"></i> DELETE
+                    </button>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+<style>
+  .stream-card .img-overlay { opacity: 0.4; transition: opacity 0.3s ease; }
+  .stream-card:hover .img-overlay { opacity: 1; }
+  .watch-actions { transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; }
+  .stream-card:hover .watch-actions { transform: scale(1); opacity: 1; }
+  .dropdown-item:hover { background: rgba(255,255,255,0.05) !important; color: var(--accent-color) !important; }
+</style>
+
+{{template "foot.tmpl" .}}

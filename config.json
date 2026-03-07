@@ -1,0 +1,57 @@
+{
+  "channel_defaults": {},
+  "server": {
+    "debug": true,
+    "http_auth": true,
+    "http_debug": false,
+    "http_demo": true,
+    "http_dir": "web",
+    "http_login": "",
+    "http_password": "",
+    "http_port": ":8083",
+    "https": false,
+    "https_auto_tls": false,
+    "https_auto_tls_name": "",
+    "https_cert": "server.crt",
+    "https_key": "server.key",
+    "https_port": ":443",
+    "ice_candidates": [],
+    "ice_credential": "",
+    "ice_servers": [
+      "stun:stun.l.google.com:19302"
+    ],
+    "ice_username": "",
+    "log_level": "debug",
+    "rtsp_port": ":5541",
+    "token": {
+      "backend": "http://127.0.0.1/test.php",
+      "enable": false
+    },
+    "webrtc_port_max": 0,
+    "webrtc_port_min": 0
+  },
+  "streams": {
+    "3b728a6b-d308-413b-baca-976827ffacd2": {
+      "channels": {
+        "0": {
+          "on_demand": true,
+          "url": "rtsp://admin:password@127.0.0.1:554/live/ch0"
+        }
+      },
+      "name": "CCTV Test 1"
+    },
+    "6672a1f8-310b-4eaa-a7cc-21ea89fbd04a": {
+      "channels": {
+        "0": {
+          "on_demand": true,
+          "url": "sdsdsdsd"
+        },
+        "1": {
+          "on_demand": true,
+          "url": "sdsdsdsds"
+        }
+      },
+      "name": "CCTV Test 2"
+    }
+  }
+}

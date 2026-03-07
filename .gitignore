@@ -1,0 +1,12 @@
+.idea/
+RTSPtoWeb
+.env
+*.crt
+*.key
+*.exe
+*.test
+bin/
+vendor/
+.DS_Store
+*.curl
+test.bytes
