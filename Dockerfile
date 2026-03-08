@@ -4,7 +4,7 @@ FROM --platform=${BUILDPLATFORM} golang:1.26-alpine AS builder
 
 RUN apk add --no-cache git libc6-compat
 
-WORKDIR /go/src/app
+WORKDIR /app
 
 # Copy only go.mod and go.sum first for better caching
 COPY go.mod go.sum ./
@@ -23,11 +23,11 @@ FROM alpine:3.23
 
 WORKDIR /app
 
-COPY --from=builder /go/src/app/rtsp-to-web /app/
-COPY --from=builder /go/src/app/web /app/web
+COPY --from=builder /app/rtsp-to-web /app/
+COPY --from=builder /app/web /app/web
 
 RUN mkdir -p /config
-COPY --from=builder /go/src/app/config.json /config
+COPY --from=builder /app/config.json /config
 
 ENV GO111MODULE="on"
 ENV GIN_MODE="release"
