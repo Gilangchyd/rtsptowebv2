@@ -17,7 +17,7 @@ ARG TARGETOS TARGETARCH TARGETVARIANT
 
 ENV CGO_ENABLED=0
 RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} GOARM=${TARGETVARIANT#"v"} \
-    go build -v -a -o rtsp-to-web cmd/rtsptoweb/main.go
+    go build -v -a -o rtsp-to-web ./cmd/rtsptoweb
 
 FROM alpine:3.23
 
