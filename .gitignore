@@ -1,5 +1,5 @@
 .idea/
-RTSPtoWeb
+/RTSPtoWeb
 .env
 *.crt
 *.key
