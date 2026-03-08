@@ -1,17 +1,23 @@
 # syntax=docker/dockerfile:1
 
-FROM --platform=${BUILDPLATFORM} golang:1.26-alpine AS builder
+FROM --platform=${BUILDPLATFORM} golang:1.24-alpine AS builder
 
-RUN apk add git
+RUN apk add --no-cache git libc6-compat
 
 WORKDIR /go/src/app
+
+# Copy only go.mod and go.sum first for better caching
+COPY go.mod go.sum ./
+RUN go mod download -x
+
+# Copy the rest of the source code
 COPY . .
 
 ARG TARGETOS TARGETARCH TARGETVARIANT
 
 ENV CGO_ENABLED=0
-RUN go mod download \
-    && GOOS=${TARGETOS} GOARCH=${TARGETARCH} GOARM=${TARGETVARIANT#"v"} go build -a -o rtsp-to-web cmd/rtsptoweb/main.go
+RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} GOARM=${TARGETVARIANT#"v"} \
+    go build -v -a -o rtsp-to-web cmd/rtsptoweb/main.go
 
 FROM alpine:3.23
 
