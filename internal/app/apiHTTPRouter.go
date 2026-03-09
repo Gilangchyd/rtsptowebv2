@@ -136,8 +136,8 @@ func HTTPAPIServer() {
 			privat.GET("/pages/player/webrtc/:uuid/:channel", HTTPAPIPlayWebrtc)
 			privat.GET("/pages/multiview", HTTPAPIMultiview)
 			privat.Any("/pages/multiview/full", HTTPAPIFullScreenMultiView)
-			privat.GET("/pages/documentation", HTTPAPIServerDocumentation)
 			privat.GET("/pages/player/all/:uuid/:channel", HTTPAPIPlayAll)
+			privat.GET("/pages/api/playground", HTTPAPIPlayground)
 		} else {
 			public.GET("/", HTTPAPIServerIndex)
 			public.GET("/pages/stream/list", HTTPAPIStreamList)
@@ -148,10 +148,11 @@ func HTTPAPIServer() {
 			public.GET("/pages/player/webrtc/:uuid/:channel", HTTPAPIPlayWebrtc)
 			public.GET("/pages/multiview", HTTPAPIMultiview)
 			public.Any("/pages/multiview/full", HTTPAPIFullScreenMultiView)
-			public.GET("/pages/documentation", HTTPAPIServerDocumentation)
 			public.GET("/pages/player/all/:uuid/:channel", HTTPAPIPlayAll)
+			public.GET("/pages/api/playground", HTTPAPIPlayground)
 		}
 		public.StaticFS("/static", http.Dir(Storage.ServerHTTPDir()+"/static"))
+		public.StaticFS("/docs", http.Dir("docs"))
 	}
 
 	/*
@@ -258,15 +259,6 @@ func HTTPAPIServerIndex(c *gin.Context) {
 
 }
 
-func HTTPAPIServerDocumentation(c *gin.Context) {
-	c.HTML(http.StatusOK, "documentation.tmpl", gin.H{
-		"port":    Storage.ServerHTTPPort(),
-		"streams": Storage.Streams,
-		"storage": Storage,
-		"version": time.Now().String(),
-		"page":    "documentation",
-	})
-}
 
 func HTTPAPIStreamList(c *gin.Context) {
 	Log.Debugln("Stream List Request - Sorted Keys:", Storage.StreamsKeysSorted())
@@ -403,4 +395,14 @@ func CrossOrigin() gin.HandlerFunc {
 		}
 		c.Next()
 	}
+}
+
+func HTTPAPIPlayground(c *gin.Context) {
+	c.HTML(http.StatusOK, "api_playground.tmpl", gin.H{
+		"port":    Storage.ServerHTTPPort(),
+		"streams": Storage.Streams,
+		"storage": Storage,
+		"version": time.Now().String(),
+		"page":    "api_playground",
+	})
 }

@@ -1,0 +1,379 @@
+{{template "head.tmpl" .}}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2 align-items-center">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-bold text-primary"><i class="fas fa-terminal mr-2"></i>API Playground</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <a href="https://github.com/deepch/RTSPtoWeb/blob/master/docs/api.md" target="_blank" class="btn btn-outline-info btn-sm rounded-pill shadow-sm">
+                    <i class="fas fa-book mr-1"></i> View Full Documentation (api.md)
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar: Endpoint Selection -->
+            <div class="col-md-3">
+                <div class="card card-outline card-primary shadow-sm h-100 bg-dark-lighter">
+                    <div class="card-header border-bottom-0">
+                        <div class="input-group input-group-sm">
+                            <input type="text" id="api-search" class="form-control bg-dark border-secondary text-light" placeholder="Search endpoints...">
+                            <div class="input-group-append">
+                                <span class="input-group-text bg-dark border-secondary"><i class="fas fa-search"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0 overflow-auto" style="max-height: 700px;">
+                        <div class="nav flex-column nav-pills" id="endpoint-list" role="tablist">
+                            <!-- Streams -->
+                            <div class="nav-header px-3 py-2 bg-transparent small font-weight-bold text-uppercase opacity-50 text-info">Streams</div>
+                            <a class="nav-link px-3 active" data-toggle="pill" href="#v-list-streams" data-endpoint="list-streams" role="tab">
+                                <span class="badge badge-success mr-1">GET</span> List Streams
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-add-stream" data-endpoint="add-stream" role="tab">
+                                <span class="badge badge-primary mr-1">POST</span> Add Stream
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-stream-info" data-endpoint="stream-info" role="tab">
+                                <span class="badge badge-success mr-1">GET</span> Stream Info
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-stream-reload" data-endpoint="stream-reload" role="tab">
+                                <span class="badge badge-success mr-1">GET</span> Reload Stream
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-delete-stream" data-endpoint="delete-stream" role="tab">
+                                <span class="badge badge-danger mr-1">GET</span> Delete Stream
+                            </a>
+                            
+                            <!-- Channels -->
+                            <div class="nav-header px-3 py-2 bg-transparent small font-weight-bold text-uppercase opacity-50 mt-2 text-info">Channels</div>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-add-channel" data-endpoint="add-channel" role="tab">
+                                <span class="badge badge-primary mr-1">POST</span> Add Channel
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-channel-info" data-endpoint="channel-info" role="tab">
+                                <span class="badge badge-success mr-1">GET</span> Channel Info
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-channel-codec" data-endpoint="channel-codec" role="tab">
+                                <span class="badge badge-success mr-1">GET</span> Channel Codec
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-channel-reload" data-endpoint="channel-reload" role="tab">
+                                <span class="badge badge-success mr-1">GET</span> Reload Channel
+                            </a>
+                            <a class="nav-link px-3" data-toggle="pill" href="#v-delete-channel" data-endpoint="delete-channel" role="tab">
+                                <span class="badge badge-danger mr-1">GET</span> Delete Channel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main: Request Configuration -->
+            <div class="col-md-5">
+                <div class="card card-outline card-info shadow-sm h-100 bg-dark-lighter">
+                    <div class="card-header border-bottom-0">
+                        <h3 class="card-title"><i class="fas fa-edit mr-2 text-info"></i>Configure Request</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="request-config">
+                            <h4 id="endpoint-title" class="text-bold mb-3">List all streams</h4>
+                            <p id="endpoint-desc" class="text-muted small mb-4">Retrieve a list of all configured streams and their respective channels.</p>
+                            
+                            <div class="endpoint-url bg-black-2 p-3 rounded mb-4 shadow-inner border border-secondary">
+                                <span id="method-label" class="badge badge-success mr-2 px-2 py-1">GET</span>
+                                <code id="url-template" class="text-info font-weight-bold">/streams</code>
+                            </div>
+
+                            <div id="params-section">
+                                <div class="form-group param-group d-none" id="group-uuid">
+                                    <label class="small text-uppercase font-weight-bold text-muted">Stream UUID</label>
+                                    <input type="text" id="input-uuid" class="form-control form-control-sm bg-black-2 border-secondary text-light shadow-none" placeholder="e.g. demo1" value="demo1">
+                                </div>
+                                <div class="form-group param-group d-none" id="group-channel">
+                                    <label class="small text-uppercase font-weight-bold text-muted">Channel Index</label>
+                                    <input type="text" id="input-channel" class="form-control form-control-sm bg-black-2 border-secondary text-light shadow-none" placeholder="e.g. 0" value="0">
+                                </div>
+                            </div>
+
+                            <div id="headers-section" class="mb-4">
+                                <label class="small text-uppercase font-weight-bold text-muted">Request Headers</label>
+                                <div class="endpoint-url bg-black-2 p-3 rounded shadow-inner border border-secondary" style="font-family: 'Fira Code', 'Courier New', monospace; font-size: 13px;">
+                                    <div class="text-light mb-1">
+                                        <span class="text-success font-weight-bold">Authorization:</span> Basic (User Session via Cookie)
+                                    </div>
+                                    <div id="header-content-type" class="text-light d-none">
+                                        <span class="text-success font-weight-bold">Content-Type:</span> application/json
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="body-section" class="d-none">
+                                <label class="small text-uppercase font-weight-bold text-muted">Request Body (JSON)</label>
+                                <div id="body-editor-container" class="border border-secondary rounded mb-3 overflow-hidden shadow-inner" style="height: 250px; background-color: #0f172a;">
+                                    <textarea id="input-body" class="w-100 h-100 border-0 text-light p-3 m-0" style="background-color: transparent; font-family: 'Fira Code', 'Courier New', monospace; font-size: 14px; outline: none; resize: none; box-shadow: none;"></textarea>
+                                </div>
+                            </div>
+
+                            <button id="btn-execute" class="btn btn-info btn-block shadow-sm py-2 font-weight-bold">
+                                <i class="fas fa-play-circle mr-2"></i> Execute API Call
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side: Response -->
+            <div class="col-md-4">
+                <div class="card card-outline card-success shadow-sm h-100 bg-dark-lighter">
+                    <div class="card-header border-bottom-0">
+                        <h3 class="card-title text-success"><i class="fas fa-reply mr-2"></i>Response</h3>
+                        <div class="card-tools">
+                            <span id="response-status" class="badge badge-pill badge-outline-secondary">--</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-0 d-flex flex-column">
+                        <div id="response-loader" class="text-center p-5 d-none">
+                            <i class="fas fa-spinner fa-spin fa-2x text-success"></i>
+                        </div>
+                        <div id="response-container" class="bg-black-2 text-light p-3 flex-grow-1 border-top border-secondary" style="min-height: 500px; font-family: 'Fira Code', 'Courier New', monospace; font-size: 13px; overflow: auto;">
+                            <pre id="response-body" class="mb-0" style="color: #62d6e3; white-space: pre-wrap; word-break: break-all;">// Response will appear here...</pre>
+                        </div>
+                        <div class="p-2 border-top border-secondary bg-black-1 d-flex justify-content-end">
+                            <button id="btn-clear-response" class="btn btn-xs btn-outline-secondary px-3">
+                                <i class="fas fa-eraser mr-1"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+const ENDPOINTS = {
+    'list-streams': {
+        title: 'List all streams',
+        desc: 'Retrieve a list of all configured streams and their respective channels.',
+        method: 'GET',
+        url: '/streams',
+        params: []
+    },
+    'add-stream': {
+        title: 'Add a new stream',
+        desc: 'Create a new stream configuration with multiple channels.',
+        method: 'POST',
+        url: '/stream/{uuid}/add',
+        params: ['uuid'],
+        body: {
+            "name": "Local Test Stream",
+            "channels": {
+                "0": {
+                    "name": "Main Channel",
+                    "url": "rtsp://example.com/stream",
+                    "on_demand": true
+                }
+            }
+        }
+    },
+    'stream-info': {
+        title: 'Get Stream Info',
+        desc: 'Get detailed information about a specific stream.',
+        method: 'GET',
+        url: '/stream/{uuid}/info',
+        params: ['uuid']
+    },
+    'stream-reload': {
+        title: 'Reload Stream',
+        desc: 'Restart all channels for a specific stream.',
+        method: 'GET',
+        url: '/stream/{uuid}/reload',
+        params: ['uuid']
+    },
+    'delete-stream': {
+        title: 'Delete a Stream',
+        desc: 'Permanently remove a stream from the configuration.',
+        method: 'GET',
+        url: '/stream/{uuid}/delete',
+        params: ['uuid']
+    },
+    'add-channel': {
+        title: 'Add a channel',
+        desc: 'Add a new channel to an existing stream.',
+        method: 'POST',
+        url: '/stream/{uuid}/channel/{channel}/add',
+        params: ['uuid', 'channel'],
+        body: {
+            "name": "New Channel",
+            "url": "rtsp://example.com/new-channel",
+            "on_demand": true
+        }
+    },
+    'channel-info': {
+        title: 'Get Channel Info',
+        desc: 'Get detailed information about a specific channel.',
+        method: 'GET',
+        url: '/stream/{uuid}/channel/{channel}/info',
+        params: ['uuid', 'channel']
+    },
+    'channel-codec': {
+        title: 'Get Channel Codec',
+        desc: 'Retrieve codec information for a specific channel (H264, AAC, etc.).',
+        method: 'GET',
+        url: '/stream/{uuid}/channel/{channel}/codec',
+        params: ['uuid', 'channel']
+    },
+    'channel-reload': {
+        title: 'Reload Channel',
+        desc: 'Restart a specific channel.',
+        method: 'GET',
+        url: '/stream/{uuid}/channel/{channel}/reload',
+        params: ['uuid', 'channel']
+    },
+    'delete-channel': {
+        title: 'Delete a Channel',
+        desc: 'Remove a channel from a stream.',
+        method: 'GET',
+        url: '/stream/{uuid}/channel/{channel}/delete',
+        params: ['uuid', 'channel']
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    let currentEndpoint = 'list-streams';
+
+    function loadEndpoint(key) {
+        currentEndpoint = key;
+        const meta = ENDPOINTS[key];
+        
+        $('#endpoint-title').text(meta.title);
+        $('#endpoint-desc').text(meta.desc);
+        $('#method-label').text(meta.method).removeClass('badge-success badge-primary badge-danger')
+            .addClass(meta.method === 'GET' ? 'badge-success' : meta.method === 'POST' ? 'badge-primary' : 'badge-danger');
+        $('#url-template').text(window.location.origin + meta.url);
+
+        // Params
+        $('.param-group').addClass('d-none');
+        meta.params.forEach(p => $(`#group-${p}`).removeClass('d-none'));
+
+        // Headers
+        if (meta.method === 'POST') {
+            $('#header-content-type').removeClass('d-none');
+            $('#body-section').removeClass('d-none');
+            $('#input-body').val(JSON.stringify(meta.body, null, 2));
+        } else {
+            $('#header-content-type').addClass('d-none');
+            $('#body-section').addClass('d-none');
+        }
+        
+        $('#response-status').text('--').removeClass('badge-success badge-danger');
+        $('#response-body').text('// Ready to execute...');
+    }
+
+    // Initial load
+    loadEndpoint('list-streams');
+
+    // Sidebar Selection
+    $('#endpoint-list .nav-link').on('click', function() {
+        const key = $(this).data('endpoint');
+        if (key) loadEndpoint(key);
+    });
+
+    // Search function
+    $('#api-search').on('input', function() {
+        const q = $(this).val().toLowerCase();
+        $('#endpoint-list .nav-link').each(function() {
+            const text = $(this).text().toLowerCase();
+            $(this).toggle(text.includes(q));
+        });
+    });
+
+    // Clear response
+    $('#btn-clear-response').on('click', function() {
+        $('#response-body').text('// Ready to execute...');
+        $('#response-status').text('--').removeClass('badge-success badge-danger');
+    });
+
+    // Execution
+    $('#btn-execute').on('click', function() {
+        const meta = ENDPOINTS[currentEndpoint];
+        let url = meta.url;
+        
+        // Replace params
+        if (meta.params.includes('uuid')) url = url.replace('{uuid}', $('#input-uuid').val());
+        if (meta.params.includes('channel')) url = url.replace('{channel}', $('#input-channel').val());
+
+        const options = {
+            method: meta.method,
+            headers: {},
+            credentials: 'same-origin' // Ensures auth cookies are sent
+        };
+
+        if (meta.method === 'POST') {
+            options.headers['Content-Type'] = 'application/json';
+            options.body = $('#input-body').val();
+        }
+
+        $('#btn-execute').prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i> Executing...');
+        $('#response-loader').removeClass('d-none');
+        $('#response-body').addClass('d-none');
+
+        fetch(url, options)
+            .then(async response => {
+                $('#response-status').text(response.status)
+                    .removeClass('badge-success badge-danger')
+                    .addClass(response.ok ? 'badge-success' : 'badge-danger');
+                
+                // Read response as text first, then check if it's HTML (login redirect/error)
+                const text = await response.text();
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    if (text.includes('<html')) throw new Error('API returned HTML. You might need to be logged in, or the endpoint URL is incorrect.');
+                    throw new Error('API returned invalid JSON format: ' + text.substring(0, 50));
+                }
+            })
+            .then(data => {
+                $('#response-body').text(JSON.stringify(data, null, 2)).removeClass('d-none');
+            })
+            .catch(err => {
+                $('#response-body').text('// Error occurred:\n' + err.message).removeClass('d-none');
+                $('#response-status').text('ERR').addClass('badge-danger');
+            })
+            .finally(() => {
+                $('#response-loader').addClass('d-none');
+                $('#btn-execute').prop('disabled', false).html('<i class="fas fa-play-circle mr-2"></i> Execute API Call');
+            });
+    });
+});
+</script>
+
+<style>
+    .bg-dark-lighter { background-color: #252a33 !important; }
+    .bg-black-1 { background-color: #1a1e26 !important; }
+    .bg-black-2 { background-color: #0f172a !important; }
+    .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.5); }
+    
+    .nav-pills .nav-link { color: #8e99ab; border-radius: 6px; margin: 2px 10px; font-size: 13.5px; border: 1px solid transparent; transition: all 0.2s ease; }
+    .nav-pills .nav-link.active { background-color: rgba(52, 152, 219, 0.1) !important; color: #3498db !important; font-weight: 600; border: 1px solid rgba(52, 152, 219, 0.3); }
+    .nav-pills .nav-link:hover:not(.active) { background-color: rgba(255,255,255,0.05); color: #fff; }
+    
+    #url-template { font-size: 1.1rem; letter-spacing: 0.5px; }
+    .endpoint-url { border: 1px solid rgba(255,255,255,0.1); }
+    #response-container pre { background: transparent; border: none; padding: 0; margin: 0; line-height: 1.5; }
+    
+    .card { border: 1px solid rgba(255,255,255,0.05); }
+    .form-control:focus { background-color: #0f172a; color: #fff; border-color: #3498db; box-shadow: none; }
+    
+    .badge-outline-secondary { border: 1px solid #4a5568; color: #a0aec0; background: transparent; }
+    
+    /* Search Box styling */
+    #api-search::placeholder { color: #4a5568; }
+    
+    .glass-navbar { backdrop-filter: blur(10px); background: rgba(15, 23, 42, 0.8) !important; }
+</style>
+
+{{template "foot.tmpl" .}}
